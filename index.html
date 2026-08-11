@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FarmTwin | AI Field Intelligence</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+    background:#f4f8f3;
+    color:#173b2a;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:75px;
+    background:linear-gradient(135deg,#0d5c3b,#168b55);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:25px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:45px;
+    height:45px;
+    background:white;
+    color:#138451;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+}
+
+.nav-right{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.live{
+    background:#d9ffe9;
+    color:#08743e;
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#f7c948;
+    color:#4a3510;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:45px 6% 35px;
+    background:
+    radial-gradient(circle at 90% 20%,rgba(255,210,80,.28),transparent 25%),
+    linear-gradient(135deg,#eafff1,#f5fff8);
+}
+
+.hero-content{
+    max-width:1250px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:43px;
+    color:#104b31;
+    margin-bottom:12px;
+}
+
+.hero h1 span{
+    color:#ee9d20;
+}
+
+.hero p{
+    max-width:780px;
+    color:#5d7467;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:20px;
+    background:white;
+    padding:10px 17px;
+    border-radius:30px;
+    box-shadow:0 5px 20px rgba(24,80,50,.08);
+    font-size:14px;
+}
+
+.status-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#23bd68;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:88%;
+    max-width:1250px;
+    margin:30px auto 60px;
+}
+
+/* ================= WEATHER ================= */
+
+.section-title{
+    font-size:24px;
+    margin:30px 0 17px;
+    color:#123d2a;
+}
+
+.weather-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.weather-card{
+    padding:22px;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 8px 25px rgba(23,70,45,.08);
+    position:relative;
+    overflow:hidden;
+}
+
+.weather-card::after{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    right:-25px;
+    top:-25px;
+    background:#e5f8ed;
+    border-radius:50%;
+}
+
+.weather-icon{
+    font-size:28px;
+}
+
+.weather-label{
+    color:#728278;
+    margin-top:12px;
+    font-size:13px;
+}
+
+.weather-value{
+    font-size:28px;
+    font-weight:800;
+    margin-top:5px;
+}
+
+/* ================= INPUT AREA ================= */
+
+.input-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:27px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(20,70,45,.08);
+}
+
+.card h3{
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.card-subtitle{
+    color:#77877d;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* Upload */
+
+.upload{
+    border:2px dashed #6bc994;
+    border-radius:18px;
+    min-height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    cursor:pointer;
+    background:#f5fff8;
+    transition:.25s;
+}
+
+.upload:hover{
+    background:#eafff1;
+    transform:translateY(-2px);
+}
+
+.upload-icon{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.upload strong{
+    display:block;
+    font-size:16px;
+}
+
+.upload small{
+    color:#789184;
+    display:block;
+    margin-top:6px;
+}
+
+#preview{
+    max-width:100%;
+    max-height:180px;
+    border-radius:15px;
+    display:none;
+    margin:auto;
+}
+
+input[type="file"]{
+    display:none;
+}
+
+/* Location */
+
+.location-box{
+    display:flex;
+    gap:10px;
+}
+
+.location-box input{
+    flex:1;
+}
+
+input,select{
+    width:100%;
+    padding:14px 15px;
+    border:1px solid #d6e4da;
+    border-radius:12px;
+    outline:none;
+    font-size:14px;
+    background:#fbfdfb;
+}
+
+input:focus,select:focus{
+    border-color:#2aab68;
+    box-shadow:0 0 0 3px rgba(42,171,104,.1);
+}
+
+.gps-btn{
+    border:none;
+    background:#e4f8ec;
+    color:#087340;
+    border-radius:12px;
+    padding:0 18px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+.form-group label{
+    font-size:13px;
+    font-weight:700;
+    display:block;
+    margin-bottom:8px;
+}
+
+/* ================= ANALYZE BUTTON ================= */
+
+.analyze{
+    width:100%;
+    border:none;
+    padding:17px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#0c7045,#1db866);
+    color:white;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(16,133,75,.25);
+    transition:.25s;
+}
+
+.analyze:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(16,133,75,.3);
+}
+
+/* ================= RESULT ================= */
+
+.result-section{
+    margin-top:35px;
+    display:none;
+}
+
+.result-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.ai-badge{
+    background:#e8fff0;
+    color:#087440;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr 1fr;
+    gap:20px;
+}
+
+.result-card{
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 8px 25px rgba(23,70,45,.08);
+}
+
+.result-card h3{
+    margin-bottom:15px;
+}
+
+.disease-card{
+    background:linear-gradient(135deg,#fff7df,#fff);
+    border-left:6px solid #f2ad28;
+}
+
+.disease-name{
+    font-size:27px;
+    font-weight:800;
+    color:#9a6610;
+}
+
+.confidence{
+    margin-top:13px;
+    color:#6c756e;
+}
+
+.progress{
+    height:9px;
+    background:#e9eee9;
+    border-radius:20px;
+    margin-top:8px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#f1a51e,#54bd71);
+    transition:1.5s;
+}
+
+.action-list{
+    list-style:none;
+}
+
+.action-list li{
+    padding:11px 0;
+    border-bottom:1px solid #edf1ed;
+    line-height:1.5;
+}
+
+.action-list li:last-child{
+    border-bottom:none;
+}
+
+.safe-card{
+    background:linear-gradient(135deg,#e9fff1,#fafffc);
+}
+
+.safe-time{
+    font-size:28px;
+    font-weight:800;
+    color:#0c7a45;
+    margin:10px 0;
+}
+
+.safe-card p{
+    color:#64766b;
+    line-height:1.6;
+}
+
+/* ================= FIELD SCORE ================= */
+
+.score-section{
+    margin-top:25px;
+    background:linear-gradient(135deg,#123e2c,#176c47);
+    color:white;
+    padding:25px;
+    border-radius:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.score-left h3{
+    font-size:21px;
+}
+
+.score-left p{
+    color:#c5dfd1;
+    margin-top:5px;
+}
+
+.score{
+    width:80px;
+    height:80px;
+    border:6px solid #73dda1;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:800;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#718076;
+    font-size:13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .weather-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .input-grid{
+        grid-template-columns:1fr;
+    }
+
+    .result-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        padding:0 4%;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .container{
+        width:92%;
+    }
+
+    .weather-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .live{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">🌾</div>
+        FarmTwin
+    </div>
+
+    <div class="nav-right">
+        <div class="live">● AI FIELD INTELLIGENCE</div>
+        <div class="avatar">FT</div>
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Your Farm. Your <span>Digital Twin.</span> 🌱
+</h1>
+
+<p>
+FarmTwin combines crop images, farmer location and weather intelligence
+to transform real-world farm signals into clear, actionable crop-care
+advisories.
+</p>
+
+<div class="status">
+    <span class="status-dot"></span>
+    Farm intelligence system ready
+</div>
+
+</div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- ================= WEATHER ================= -->
+
+<h2 class="section-title">🌦️ Live Field Conditions</h2>
+
+<div class="weather-grid">
+
+<div class="weather-card">
+<div class="weather-icon">🌡️</div>
+<div class="weather-label">TEMPERATURE</div>
+<div class="weather-value" id="temperature">29°C</div>
+</div>
+
+<div class="weather-card">
+<div class="weather-icon">💧</div>
+<div class="weather-label">HUMIDITY</div>
+<div class="weather-value" id="humidity">72%</div>
+</div>
+
+<div class="weather-card">
+<div class="weather-icon">🌧️</div>
+<div class="weather-label">RAIN CHANCE</div>
+<div class="weather-value" id="rain">25%</div>
+</div>
+
+<div class="weather-card">
+<div class="weather-icon">💨</div>
+<div class="weather-label">WIND SPEED</div>
+<div class="weather-value" id="wind">11 km/h</div>
+</div>
+
+</div>
+
+
+<!-- ================= INPUTS ================= -->
+
+<h2 class="section-title">🔎 Field Diagnosis</h2>
+
+<div class="input-grid">
+
+
+<!-- IMAGE -->
+
+<div class="card">
+
+<h3>📸 Crop Image</h3>
+
+<p class="card-subtitle">
+Upload a photo of the affected crop leaf.
+</p>
+
+<label class="upload" for="leafImage">
+
+<div id="uploadText">
+
+<div class="upload-icon">🍃</div>
+
+<strong>
+Click to upload diseased leaf
+</strong>
+
+<small>
+JPG, PNG or WEBP • AI image analysis ready
+</small>
+
+</div>
+
+<img id="preview">
+
+</label>
+
+<input
+type="file"
+id="leafImage"
+accept="image/*"
+>
+
+</div>
+
+
+<!-- FARM DETAILS -->
+
+<div class="card">
+
+<h3>📍 Farm Context</h3>
+
+<p class="card-subtitle">
+Tell FarmTwin where and what you are growing.
+</p>
+
+
+<div class="form-group">
+
+<label>Farmer Location</label>
+
+<div class="location-box">
+
+<input
+type="text"
+id="location"
+placeholder="Village / City"
+>
+
+<button class="gps-btn" onclick="getGPS()">
+📍 GPS
+</button>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Crop</label>
+
+<select id="crop">
+
+<option>Tomato</option>
+<option>Rice</option>
+<option>Wheat</option>
+<option>Chilli</option>
+<option>Cotton</option>
+<option>Maize</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Observed Symptoms</label>
+
+<input
+type="text"
+id="symptoms"
+placeholder="Yellow spots, curling, brown patches..."
+>
+
+</div>
+
+
+<button class="analyze" onclick="analyzeCrop()">
+
+🤖 Analyze My Field
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= AI RESULT ================= -->
+
+<section class="result-section" id="result">
+
+<div class="result-header">
+
+<h2 class="section-title">
+🧠 FarmTwin AI Advisory
+</h2>
+
+<div class="ai-badge">
+✓ ANALYSIS COMPLETE
+</div>
+
+</div>
+
+
+<div class="result-grid">
+
+
+<!-- DISEASE -->
+
+<div class="result-card disease-card">
+
+<h3>🔬 Crop Health Diagnosis</h3>
+
+<div class="disease-name" id="disease">
+Possible Leaf Blight
+</div>
+
+<div class="confidence">
+AI confidence: <strong>91%</strong>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<p style="margin-top:15px;color:#6d756e;line-height:1.6;">
+
+The visible symptoms may be consistent with a
+fungal leaf disease. Field conditions should be
+checked before taking action.
+
+</p>
+
+</div>
+
+
+<!-- ACTION -->
+
+<div class="result-card">
+
+<h3>💊 Recommended Action</h3>
+
+<ul class="action-list">
+
+<li>🌿 Remove severely affected leaves where practical.</li>
+
+<li>💨 Improve air circulation around plants.</li>
+
+<li>💧 Avoid unnecessary leaf wetness and overhead watering.</li>
+
+<li>🔎 Monitor nearby plants for new symptoms.</li>
+
+<li>🧑‍🌾 Follow locally approved crop-protection guidance.</li>
+
+</ul>
+
+</div>
+
+
+<!-- SAFE WINDOW -->
+
+<div class="result-card safe-card">
+
+<h3>⏰ Weather-Safe Action Window</h3>
+
+<div class="safe-time">
+Tomorrow • 6:00 AM – 9:00 AM
+</div>
+
+<p>
+
+Current forecast conditions suggest a relatively
+better window for field inspection and crop-care
+activities. Re-check local weather before acting.
+
+</p>
+
+<div style="
+margin-top:18px;
+background:white;
+padding:12px;
+border-radius:12px;
+font-size:13px;
+">
+
+🌧️ Rain risk: <strong>Low</strong><br>
+💨 Wind: <strong>Moderate</strong><br>
+🌱 Field condition: <strong>Favorable</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= SCORE ================= -->
+
+<div class="score-section">
+
+<div class="score-left">
+
+<h3>🌱 Farm Health Score</h3>
+
+<p>
+Based on the submitted crop image,
+field context and current conditions.
+</p>
+
+</div>
+
+<div class="score">
+78
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+🌾 FarmTwin • AI-powered field intelligence for smarter farming
+
+</footer>
+
+
+<script>
+
+/* ================= IMAGE PREVIEW ================= */
+
+const imageInput = document.getElementById("leafImage");
+const preview = document.getElementById("preview");
+const uploadText = document.getElementById("uploadText");
+
+imageInput.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            preview.src = e.target.result;
+
+            preview.style.display = "block";
+
+            uploadText.style.display = "none";
+
+        }
+
+        reader.readAsDataURL(file);
+
+    }
+
+});
+
+
+/* ================= GPS ================= */
+
+function getGPS(){
+
+    if(!navigator.geolocation){
+
+        alert("GPS is not supported by this browser.");
+
+        return;
+
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position){
+
+            const lat = position.coords.latitude.toFixed(4);
+            const lon = position.coords.longitude.toFixed(4);
+
+            document.getElementById("location").value =
+            `GPS: ${lat}, ${lon}`;
+
+        },
+
+        function(){
+
+            alert("Location permission was not granted.");
+
+        }
+
+    );
+
+}
+
+
+/* ================= AI ANALYSIS ================= */
+
+function analyzeCrop(){
+
+    const location =
+    document.getElementById("location").value;
+
+    const symptoms =
+    document.getElementById("symptoms").value;
+
+    const crop =
+    document.getElementById("crop").value;
+
+
+    if(!location){
+
+        alert("Please enter your farm location.");
+
+        return;
+
+    }
+
+
+    const result =
+    document.getElementById("result");
+
+    result.style.display = "block";
+
+
+    /* Demo AI result */
+
+    let disease = "Possible Leaf Blight";
+
+    if(symptoms.toLowerCase().includes("yellow")){
+
+        disease = "Possible Leaf Spot / Nutrient Stress";
+
+    }
+
+    if(symptoms.toLowerCase().includes("curl")){
+
+        disease = "Possible Leaf Curl Stress";
+
+    }
+
+
+    document.getElementById("disease").innerText = disease;
+
+
+    /* Animate confidence */
+
+    setTimeout(function(){
+
+        document.getElementById("progress").style.width = "91%";
+
+    },200);
+
+
+    /* Simulated weather variation */
+
+    const temp =
+    Math.floor(27 + Math.random()*7);
+
+    const humidity =
+    Math.floor(60 + Math.random()*25);
+
+    const rain =
+    Math.floor(10 + Math.random()*45);
+
+    const wind =
+    Math.floor(7 + Math.random()*12);
+
+
+    document.getElementById("temperature").innerText =
+    temp + "°C";
+
+    document.getElementById("humidity").innerText =
+    humidity + "%";
+
+    document.getElementById("rain").innerText =
+    rain + "%";
+
+    document.getElementById("wind").innerText =
+    wind + " km/h";
+
+
+    /* Scroll to result */
+
+    result.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* ================= DEMO WEATHER REFRESH ================= */
+
+setInterval(function(){
+
+    const temp =
+    Math.floor(27 + Math.random()*5);
+
+    const humidity =
+    Math.floor(65 + Math.random()*15);
+
+    document.getElementById("temperature").innerText =
+    temp + "°C";
+
+    document.getElementById("humidity").innerText =
+    humidity + "%";
+
+},8000);
+
+</script>
+
+</body>
+</html>
